@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>College Attendance Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2a55;--navy2:#143d7a;--gold:#c8982e;--pri:#1e40af;--bg:#eef2f8;--tx:#0f172a;--mut:#64748b;--bd:#e3e8f0;--ok:#15803d;--bad:#dc2626;--od:#0369a1;--ml:#b45309;--okb:#dcfce7;--badb:#fee2e2;--odb:#e0f2fe;--mlb:#fef3c7}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:14px}
+h1,h2,h3{margin:0}h3{font-size:15px;font-weight:700}.mut{color:var(--mut)}.f{display:block;min-width:150px}.f span{display:block;font-size:11px;font-weight:700;color:var(--mut);margin:0 0 4px;text-transform:uppercase;letter-spacing:.5px}
+input,select,button,textarea{font:inherit;padding:9px 12px;border:1px solid #d3dbe8;border-radius:8px;background:#fff;color:var(--tx)}.f input,.f select{width:100%}input:focus,select:focus{outline:2px solid #bfd3fb;border-color:var(--pri)}
+button{background:var(--pri);color:#fff;border:0;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px;justify-content:center;transition:.15s}button:hover{background:var(--navy)}button:disabled{opacity:.5;cursor:wait}button.sec{background:#fff;color:var(--tx);border:1px solid #d3dbe8}button.sec:hover{background:#f1f5fb}button.red{background:#fff;color:var(--bad);border:1px solid #fecaca}button.red:hover{background:var(--badb)}button.sm{padding:5px 10px;font-size:12px}
+.lg{display:flex;min-height:100vh}.lgl{flex:1.1;background:linear-gradient(150deg,var(--navy),var(--navy2) 70%,#1d56a8);color:#fff;padding:64px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.lgl:after{content:"";position:absolute;right:-120px;bottom:-120px;width:380px;height:380px;border:60px solid #ffffff10;border-radius:50%}.lgl h1{font-size:34px;line-height:1.2;font-weight:800;margin:18px 0 12px}.lgl p{opacity:.8;max-width:400px;line-height:1.6}
+.logo{width:60px;height:60px;border-radius:16px;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--navy)}.ft{display:grid;gap:10px;margin-top:30px;opacity:.9}.ft div{display:flex;gap:10px;align-items:center}
+.lgr{flex:1;max-width:480px;padding:56px 48px;display:flex;flex-direction:column;justify-content:center;background:#fff}.lgr h2{font-size:26px;font-weight:800}.btn{width:100%;margin-top:18px;padding:12px}.lgr .f{margin-top:16px}
+.hdr{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;height:62px;position:sticky;top:0;z-index:30;border-bottom:3px solid var(--gold)}
+.hb{display:flex;align-items:center;gap:12px}.hb .logo{width:38px;height:38px;border-radius:10px}.hb b{font-size:16px;display:block;line-height:1.1}.hb small{opacity:.75;font-size:11px}
+.ua{display:flex;align-items:center;gap:10px}.av{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800}.ua small{display:block;opacity:.75;font-size:11px;text-align:right}.ua b{display:block;text-align:right}
+.shell{display:flex;min-height:calc(100vh - 65px)}nav{width:248px;background:#fff;border-right:1px solid var(--bd);padding:16px 12px;flex-shrink:0}.ns{font-size:10px;font-weight:800;color:#94a3b8;letter-spacing:1px;margin:14px 10px 6px}
+nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:#334155;cursor:pointer;margin-bottom:2px;font-weight:500;border-left:3px solid transparent}nav a:hover{background:#f1f5fb}nav a.on{background:#e8efff;color:var(--pri);font-weight:700;border-left-color:var(--gold)}
+.col{flex:1;min-width:0}main{padding:24px 28px}.ph{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;gap:10px;flex-wrap:wrap}.ph h2{font-size:23px;font-weight:800}.ph p{margin:3px 0 0;color:var(--mut)}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 1px 2px #0f172a08,0 4px 14px #0f172a06}.card>h3{margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:18px}.kpi{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 1px 2px #0f172a08}
+.ki{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.kv{font-size:26px;font-weight:800;line-height:1}.kl{color:var(--mut);font-size:12px;margin-top:4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.g3{display:grid;grid-template-columns:2fr 1fr;gap:18px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th{background:#f4f7fc;color:#5b6b85;font-size:11px;text-transform:uppercase;letter-spacing:.5px;position:sticky;top:0}td,th{padding:10px 12px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}tbody tr:hover td,tr:hover>td{background:#f8fbff}
+.pill{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;display:inline-block}.pP{background:var(--okb);color:var(--ok)}.pA{background:var(--badb);color:var(--bad)}.pOD{background:var(--odb);color:var(--od)}.pML{background:var(--mlb);color:var(--ml)}.pn{background:#eef2f8;color:var(--mut)}
+.low{color:var(--bad);font-weight:700}.ok{color:var(--ok);font-weight:700}.err{color:var(--bad)}.bar{height:9px;background:#e8edf5;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px}
+.seg{display:inline-flex;gap:4px}.seg button{background:#f1f5fb;color:#64748b;padding:6px 11px;font-size:12px;border:1px solid #e3e8f0}.seg .P.on{background:var(--ok);color:#fff}.seg .A.on{background:var(--bad);color:#fff}.seg .OD.on{background:var(--od);color:#fff}.seg .ML.on{background:var(--ml);color:#fff}
+.toast{position:fixed;bottom:22px;right:22px;background:#0f172a;color:#fff;padding:13px 20px;border-radius:12px;z-index:99;max-width:85vw;box-shadow:0 8px 24px #0004}.toast.e{background:var(--bad)}
+.ov{position:fixed;inset:0;background:#0f172a99;display:flex;align-items:center;justify-content:center;z-index:60;padding:14px}.modal{background:#fff;border-radius:16px;padding:24px;width:460px;max-width:100%;max-height:90vh;overflow:auto}.modal.w{width:760px}.modal .f{margin-bottom:12px}
+.pick{display:grid;gap:12px}.pk{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pk>span{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;width:96px}
+.cb{background:#fff;color:#334155;border:1.5px solid #d3dbe8;padding:8px 18px;border-radius:99px}.cb:hover{background:#f1f5fb}.cb.on{background:var(--navy);color:#fff;border-color:var(--navy)}.path{font-size:13px;color:var(--pri);font-weight:700;padding-top:4px}
+/* Blue & white theme */
+:root{--navy:#1e3a8a;--navy2:#1d4ed8;--gold:#60a5fa;--pri:#2563eb;--bg:#f3f7ff;--bd:#dbe7fb}
+.lgl{background:linear-gradient(150deg,#1e3a8a,#2563eb 65%,#38a4f8)}.logo{background:#fff;color:#1d4ed8;box-shadow:0 6px 18px #0b1f5c33}
+button{border-radius:10px;box-shadow:0 1px 2px #1e3a8a1a}button:hover{background:#1d4ed8}.btn{background:linear-gradient(90deg,#1d4ed8,#3b82f6)}
+input,select{border-color:#cdddf8;border-radius:10px}
+.hdr{background:linear-gradient(100deg,#1e3a8a,#2563eb);border-bottom:0;box-shadow:0 4px 18px #1e3a8a33;height:65px}.av{background:#fff;color:#1d4ed8}
+nav{border-right-color:var(--bd);box-shadow:2px 0 14px #1e3a8a0a}.ns{color:#7c93c3}nav a{border-left:0;border-radius:12px;padding:11px 14px;transition:.15s}nav a:hover{background:#eff5ff;color:#1d4ed8}
+nav a.on{background:linear-gradient(90deg,#1d4ed8,#3b82f6);color:#fff;box-shadow:0 6px 14px #2563eb40}
+.ph h2{color:#14286b}.card{border-radius:18px;box-shadow:0 8px 24px #1e3a8a0d}.card>h3{color:#14286b}
+.kpi{border-radius:18px;border-top:4px solid #2563eb;box-shadow:0 8px 24px #1e3a8a0d;transition:.2s}.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 28px #1e3a8a1f}
+th{background:#eaf2ff;color:#1e3a8a}td{border-bottom-color:#e8f0fc}.chip{background:#eaf2ff;color:#1e3a8a}.cb.on{background:#1d4ed8;border-color:#1d4ed8}.cb{box-shadow:none}.modal{border-radius:20px}
+/* Student dashboard */
+.sd{min-height:100vh;padding-bottom:30px}.sd-wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.sd-hero{background:linear-gradient(135deg,#1e3a8a,#2563eb 60%,#38a4f8);color:#fff;padding:14px 0 52px}.sd-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}.sd-bar .row{gap:8px;flex-wrap:nowrap}
+.sd-ghost{background:#ffffff22;box-shadow:none;padding:7px 12px;font-size:12px;white-space:nowrap}.sd-ghost:hover{background:#ffffff3d}
+.sd-who{display:flex;gap:14px;align-items:center;margin-top:22px}.sd-who h1{font-size:23px}.sd-who p{margin:4px 0 0;opacity:.85;font-size:13px}.sd-av{width:56px;height:56px;flex-shrink:0;border-radius:18px;background:#fff;color:#1d4ed8;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.sd-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#fff;border-radius:16px;padding:6px;margin:-28px 0 14px;box-shadow:0 10px 28px #1e3a8a26;position:sticky;top:6px;z-index:5}
+.sd-tabs button{background:transparent;color:#5b6b8c;box-shadow:none;flex-direction:column;gap:3px;padding:8px 2px;font-size:12px}.sd-tabs button:hover{background:#eff5ff}.sd-tabs button.on{background:#1d4ed8;color:#fff}
+.sd-sems{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sd-card{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px #1e3a8a0d}.sd-card h3{color:#14286b;margin-bottom:12px}
+.sd-score{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center}.sd-score>div{flex:1;min-width:220px}.sd-score p{margin:0 0 12px}
+.sd-note{background:#eaf2ff;color:#1e3a8a;border-radius:12px;padding:11px 14px;font-weight:600;line-height:1.45}.sd-note.bad{background:var(--badb);color:#b91c1c}
+.sd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.sd-stat{margin:0;padding:12px 6px;text-align:center}.sd-stat b{display:block;font-size:24px}.sd-stat small{color:var(--mut);font-size:11px}.sd-stat.P b{color:#15803d}.sd-stat.A b{color:#dc2626}.sd-stat.OD b{color:#0369a1}.sd-stat.ML b{color:#b45309}
+.sd-pers{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.sd-per{border-radius:12px;padding:10px;text-align:center}.sd-per small{display:block;font-size:11px;margin-bottom:3px}
+.sd .P{--c:#15803d;--cb:#dcfce7}.sd .A{--c:#dc2626;--cb:#fee2e2}.sd .OD{--c:#0369a1;--cb:#e0f2fe}.sd .ML{--c:#b45309;--cb:#fef3c7}.sd .none{--c:#94a3b8;--cb:#f1f5f9}
+.sd-per,.sd-chips i{background:var(--cb);color:var(--c)}
+.sd-day,.sd-month{width:100%;background:#fff;color:var(--tx);box-shadow:none;border-radius:0;border-bottom:1px solid #e8f0fc;padding:11px 2px;text-align:left;font-weight:500}.sd-day:hover,.sd-month:hover{background:#f5f9ff}
+.sd-day{justify-content:flex-start;gap:12px;flex-wrap:wrap}.sd-date{width:46px;background:#eaf2ff;color:#1d4ed8;border-radius:12px;text-align:center;padding:5px 0;line-height:1.15}.sd-date b{display:block;font-size:17px}.sd-date small{font-size:10px}
+.sd-info{flex:1;min-width:150px}.sd-info small{display:block;margin-top:2px}.sd-chips{display:flex;gap:4px}.sd-chips i{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800}
+.sd-nav{display:flex;justify-content:space-between;align-items:center;text-align:center;margin-bottom:12px}.sd-nav b{display:block;font-size:17px;color:#14286b}.sd-nav small{color:var(--mut)}.sd-nav button{font-size:18px;min-width:42px}
+.sd-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.sd-wd{text-align:center;font-size:11px;font-weight:700;color:var(--mut);padding-bottom:3px}
+.sd-cell{background:#f8faff;color:var(--tx);box-shadow:none;border:2px solid transparent;border-radius:11px;min-height:52px;padding:4px 0;flex-direction:column;gap:4px}.sd-cell:hover{background:#eaf2ff}.sd-cell.sel{border-color:#1d4ed8}
+.sd .full{background:#dcfce7}.sd .part{background:#fef3c7}.sd .zero{background:#fee2e2}.sd .hol{background:#e7e9f5!important;color:#7c86a8}
+.sd-dots{display:flex;gap:2px}.sd-dots i{width:5px;height:5px;border-radius:50%;background:var(--c)}
+.sd-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--mut)}.sd-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.sd-check{display:flex;gap:6px;align-items:center}
+.sd-month{display:block}.sd-month>div:first-child{display:flex;justify-content:space-between;margin-bottom:6px}.sd-month small{display:block;margin-top:5px;color:var(--mut)}
+.sd-foot{font-size:12px;text-align:center}
+@media(max-width:480px){.sd-stats{grid-template-columns:1fr 1fr}.sd-chips{width:100%;padding-left:58px}.sd-cal{gap:3px}}
+@media(max-width:600px){.pk>span{width:100%}}
+.cap{display:flex;gap:8px;align-items:center;margin-top:8px}.cap canvas{border-radius:8px;border:1px solid #d3dbe8}
+.load{padding:50px;text-align:center;color:var(--mut)}.empty{padding:30px;text-align:center;color:var(--mut)}.chip{background:#eef2f8;border-radius:8px;padding:6px 12px;font-size:12px;color:#334155;font-weight:600}.menu{display:none;background:transparent;padding:6px}
+.reg td,.reg th{padding:5px 6px;text-align:center;font-size:11px}.reg td:nth-child(-n+2),.reg th:nth-child(-n+2){text-align:left;position:sticky;left:0;background:#fff}.hol{background:#fff7e0!important}
+@media(max-width:900px){.lgl{display:none}.lgr{max-width:none}nav{position:fixed;z-index:40;height:calc(100% - 65px);left:-260px;transition:.2s;top:65px;box-shadow:4px 0 20px #0003}nav.open{left:0}.menu{display:inline-flex}main{padding:14px}.g2,.g3{grid-template-columns:1fr}.ua div:not(.av){display:none}}
+@media print{.hdr,nav,.noprint,.toast{display:none!important}main{padding:0}.card{box-shadow:none;border:0;padding:0}body{background:#fff}}
+</style></head><body><div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+const {useState,useEffect,useCallback,createContext,useContext}=React, html=htm.bind(React.createElement);
+const sb=supabase.createClient('https://mkyulphzyqraflywdrap.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1reXVscGh6eXFyYWZseXdkcmFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIzMDU0MDIsImV4cCI6MjA5Nzg4MTQwMn0.RJb0f9UFiuVY7jcPI6JcsVYdICIVwLOPRnwmL-7A6HU');
+const Ctx=createContext(),useC=()=>useContext(Ctx);
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>iso(new Date());
+const addDays=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return iso(d)};
+const ST=[['P','Present'],['A','Absent'],['OD','On Duty'],['ML','Medical Leave']],COL={P:'#15803d',A:'#dc2626',OD:'#0369a1',ML:'#b45309'};
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const IC={dash:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',mark:'M20 6L9 17l-5-5',users:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',stu:'M22 10L12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5',dept:'M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4',rep:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8',set:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',cal:'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18',alert:'M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',out:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',dl:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',print:'M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z',plus:'M12 5v14M5 12h14',trash:'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6',edit:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16M21 21l-4.3-4.3',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4',lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',eye:'M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',menu:'M3 6h18M3 12h18M3 18h18',up:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12'};
+const I=({n,s=18})=>html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d=${IC[n]}/></svg>`;
+async function pages(build){let out=[],f=0;for(;;){const {data,error}=await build().range(f,f+999);if(error)throw error;out.push(...data);if(data.length<1000)return out;f+=1000}}
+const Field=({l,children})=>html`<label class="f"><span>${l}</span>${children}</label>`;
+const Seg=({v,on})=>html`<div class="seg">${ST.map(([k])=>html`<button key=${k} class="${k} ${v===k?'on':''}" onClick=${()=>on(k)}>${k}</button>`)}</div>`;
+const Pill=({s})=>html`<span class="pill p${s}">${s==='P'?'Present':s==='A'?'Absent':s==='OD'?'OD':'Medical'}</span>`;
+const Modal=({title,onClose,children,w})=>html`<div class="ov" onClick=${onClose}><div class="modal ${w?'w':''}" onClick=${e=>e.stopPropagation()}><div class="row" style=${{justifyContent:'space-between',marginBottom:14,alignItems:'center'}}><h3 style=${{fontSize:18}}>${title}</h3><button class="sec sm" onClick=${onClose}>✕</button></div>${children}</div></div>`;
+const Head=({t,s,children})=>html`<div class="ph"><div><h2>${t}</h2><p>${s}</p></div><div class="row noprint">${children}</div></div>`;
+const Kpi=({n,v,l,c,bg})=>html`<div class="kpi"><div class="ki" style=${{background:bg,color:c}}><${I} n=${n} s=${22}/></div><div><div class="kv" style=${{color:c}}>${v}</div><div class="kl">${l}</div></div></div>`;
+const pct=(a,b)=>b?Math.round(a*1000/b)/10:0;
+function Donut({parts,label}){const T=parts.reduce((a,p)=>a+p.v,0)||1,C=2*Math.PI*42;let off=0;
+  return html`<svg viewBox="0 0 120 120" width="170" height="170"><circle cx="60" cy="60" r="42" fill="none" stroke="#e8edf5" stroke-width="14"/>${parts.map((p,i)=>{const d=p.v/T*C,e=html`<circle key=${i} cx="60" cy="60" r="42" fill="none" stroke=${p.c} stroke-width="14" stroke-dasharray=${d+' '+(C-d)} stroke-dashoffset=${-off} transform="rotate(-90 60 60)"/>`;off+=d;return e})}<text x="60" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">${label}</text><text x="60" y="74" text-anchor="middle" font-size="8" fill="#64748b">ATTENDANCE</text></svg>`}
+function Bars({data}){return html`<svg viewBox="0 0 320 150" width="100%"><line x1="10" y1="110" x2="310" y2="110" stroke="#e3e8f0"/>${data.map((d,i)=>{const h=d.v==null?0:d.v*0.9,x=18+i*42;return html`<g key=${i}><rect x=${x} y=${110-h} width="26" height=${h} rx="5" fill=${d.v==null?'#e8edf5':d.v<75?'#dc2626':'#1e40af'}/><text x=${x+13} y=${104-h} text-anchor="middle" font-size="9" font-weight="700" fill="#334155">${d.v==null?'–':Math.round(d.v)}</text><text x=${x+13} y="126" text-anchor="middle" font-size="9" fill="#64748b">${d.l}</text></g>`})}</svg>`}
+
+const YL=['','I','II','III','IV'],yl=y=>(YL[y]||y)+' Year';
+const mkPick=all=>all?{d:'',y:'',s:''}:{d:null,y:null,s:null};
+const has=x=>x!==null&&x!==undefined&&x!=='';
+const sf=(q,v)=>{if(has(v.d))q=q.eq('department_id',+v.d);if(has(v.y))q=q.eq('year',+v.y);if(has(v.s))q=q.eq('semester',+v.s);return q};
+function Pick({v,set,all,sem=true,only}){
+  const {depts}=useC(),none=all?'':null,A=all?[['','All']]:[],list=only?depts.filter(d=>only.includes(d.id)):depts;
+  useEffect(()=>{if(!all&&v.d===null&&list.length===1)set({...v,d:list[0].id})},[list.length,v.d]);
+  const dd=depts.find(d=>d.id===+v.d),
+  Row=(label,items,cur,on)=>html`<div class="pk"><span>${label}</span>${items.map(([k,t])=>html`<button key=${k} class="cb ${String(cur)===String(k)?'on':''}" onClick=${()=>on(k)}>${t}</button>`)}</div>`;
+  const path=[dd&&dd.name,dd&&dd.branch,has(v.y)&&yl(v.y),sem&&has(v.s)&&'Semester '+v.s].filter(Boolean);
+  return html`<div class="pick">${Row('Department',[...A,...list.map(d=>[d.id,d.name])],v.d,k=>set({d:k,y:none,s:none}))}
+  ${has(v.d)&&Row('Branch',[[dd?.id,dd?.branch||'—']],v.d,()=>{})}
+  ${has(v.d)&&Row('Year',[...A,...[1,2,3].map(y=>[y,yl(y)])],v.y,k=>set({...v,y:k,s:none}))}
+  ${sem&&has(v.y)&&Row('Semester',[...A,...[1,2,3,4,5,6,7,8].map(x=>[x,'Semester '+x])],v.s,k=>set({...v,s:k}))}
+  ${path.length>0&&html`<div class="path">${path.join('  ›  ')}</div>`}</div>`}
+
+const CAPS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',newCap=()=>Array.from({length:5},()=>CAPS[Math.floor(Math.random()*CAPS.length)]).join('');
+function Captcha({code,onRefresh}){
+  const ref=React.useRef(null);
+  useEffect(()=>{const c=ref.current,x=c.getContext('2d');x.fillStyle='#eef2f8';x.fillRect(0,0,c.width,c.height);
+    for(let i=0;i<7;i++){x.strokeStyle='hsl('+Math.random()*360+',50%,60%)';x.lineWidth=1.5;x.beginPath();x.moveTo(Math.random()*c.width,Math.random()*c.height);x.lineTo(Math.random()*c.width,Math.random()*c.height);x.stroke()}
+    for(let i=0;i<50;i++){x.fillStyle='rgba(15,23,42,.25)';x.fillRect(Math.random()*c.width,Math.random()*c.height,2,2)}
+    x.font='bold 28px Inter,Arial,sans-serif';x.textBaseline='middle';
+    code.split('').forEach((ch,i)=>{x.save();x.translate(18+i*29,c.height/2+(Math.random()-.5)*8);x.rotate((Math.random()-.5)*.6);x.fillStyle='hsl('+(205+Math.random()*40)+',70%,26%)';x.fillText(ch,-9,0);x.restore()})},[code]);
+  return html`<div class="cap"><canvas ref=${ref} width="175" height="48"></canvas><button type="button" class="sec sm" onClick=${onRefresh} title="New code">↻ Refresh</button></div>`}
+
+const SN={P:'Present',A:'Absent',OD:'On Duty',ML:'Medical Leave'},MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const mname=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4),dname=d=>+d.slice(8)+' '+MN[+d.slice(5,7)-1].slice(0,3)+' '+d.slice(0,4),wday=d=>DAYS[new Date(d+'T00:00').getDay()];
+const tally=list=>{const o={P:0,A:0,OD:0,ML:0};list.forEach(s=>o[s]++);o.t=list.length;o.att=o.P+o.OD;o.v=pct(o.att,o.t);return o};
+const Periods=({day,n})=>html`<div class="sd-pers">${Array.from({length:n},(_,i)=>{const s=day[i+1];return html`<div key=${i} class="sd-per ${s||'none'}"><small>Period ${i+1}</small><b>${s?SN[s]:'Not marked'}</b></div>`})}</div>`;
+
+function StudentView({d,onRefresh,onOut,busy}){
+  const min=d.min_percent||75,[tab,setTab]=useState('home'),[sem,setSem]=useState(d.semester),[mo,setMo]=useState(null),[sel,setSel]=useState(null),[only,setOnly]=useState(false);
+  const recs=d.records.filter(r=>sem===0||r[3]===sem),days={};recs.forEach(([dt,p,s])=>{(days[dt]||(days[dt]={}))[p]=s});
+  const dates=Object.keys(days).sort().reverse(),months=[...new Set(dates.map(x=>x.slice(0,7)))],all=tally(recs.map(r=>r[2]));
+  const n=Math.max(d.periods||5,...recs.map(r=>r[1])),sems=[...new Set([d.semester,...d.records.map(r=>r[3])])].sort((a,b)=>b-a);
+  const month=mo||months[0]||today().slice(0,7),dayOf=dt=>tally(Object.values(days[dt]));
+  const low=all.t>0&&all.v<min,need=min<100?Math.ceil((min*all.t-100*all.att)/(100-min)):null,spare=Math.floor(100*all.att/min-all.t);
+  const hol=dt=>d.holidays.find(h=>h.date===dt),off=dt=>!(d.working_days||[1,2,3,4,5,6]).includes(new Date(dt+'T00:00').getDay());
+  const shift=k=>{const x=new Date(+month.slice(0,4),+month.slice(5)-1+k,1);setMo(x.getFullYear()+'-'+pad(x.getMonth()+1));setSel(null)};
+  const openDay=dt=>{setMo(dt.slice(0,7));setSel(dt);setTab('cal');window.scrollTo(0,0)};
+  const chips=dt=>html`<span class="sd-chips">${Array.from({length:n},(_,i)=>{const s=days[dt][i+1];return html`<i key=${i} class=${s||'none'} title=${'Period '+(i+1)+': '+(s?SN[s]:'Not marked')}>${s||'–'}</i>`})}</span>`;
+  const dayRow=dt=>{const x=dayOf(dt),miss=Object.keys(days[dt]).filter(p=>days[dt][p]==='A');return html`<button key=${dt} class="sd-day" onClick=${()=>openDay(dt)}><div class="sd-date"><b>${+dt.slice(8)}</b><small>${MN[+dt.slice(5,7)-1].slice(0,3)}</small></div><div class="sd-info"><b>${wday(dt)} · ${x.att}/${x.t} attended</b><small class=${miss.length?'low':'mut'}>${miss.length?'Absent: Period '+miss.join(', '):'No absence'}</small></div>${chips(dt)}</button>`};
+
+  const pdf=()=>{const doc=new jspdf.jsPDF();doc.setFontSize(14);doc.text(d.college||'College',14,14);doc.setFontSize(10);doc.text(d.name+' | '+d.reg_no+' | '+(sem?'Semester '+sem:'All semesters')+' | Attendance '+all.v+'% ('+all.att+'/'+all.t+')',14,21);
+    doc.autoTable({startY:26,head:[['Date','Day',...Array.from({length:n},(_,i)=>'P'+(i+1)),'Attended']],body:dates.map(dt=>[dt,wday(dt),...Array.from({length:n},(_,i)=>days[dt][i+1]||'-'),dayOf(dt).att+'/'+dayOf(dt).t]),styles:{fontSize:8},headStyles:{fillColor:[29,78,216]}});doc.save('attendance_'+d.reg_no+'.pdf')};
+
+  const home=()=>{const last=dates[0],absent=dates.filter(dt=>Object.values(days[dt]).includes('A'));return html`
+    <div class="sd-top"><div class="sd-card sd-score"><${Donut} parts=${[{v:all.att,c:low?COL.A:'#1d4ed8'},{v:all.t-all.att,c:'#dbeafe'}]} label=${all.t?all.v+'%':'–'}/>
+      <div><h3>${sem?'Semester '+sem:'All semesters'}</h3><p><b>${all.att}</b> of <b>${all.t}</b> periods attended</p>
+      <div class="sd-note ${low?'bad':''}">${!all.t?'No attendance marked yet':low?(need===null?'Below the required '+min+'%':'Attend the next '+need+' period'+(need===1?'':'s')+' without a break to reach '+min+'%'):spare>0?'You are safe. You can miss '+spare+' period'+(spare===1?'':'s')+' and stay at '+min+'% or above':'You are at the limit. Do not miss the next period'}</div></div></div>
+    <div class="sd-stats">${ST.map(([k,t])=>html`<div key=${k} class="sd-card sd-stat ${k}"><b>${all[k]}</b><small>${t} periods</small></div>`)}</div></div>
+    ${last&&html`<div class="sd-card"><h3>Latest day · ${wday(last)}, ${dname(last)}</h3><${Periods} day=${days[last]} n=${n}/></div>`}
+    <div class="sd-card"><h3>Recent absences</h3>${absent.length?absent.slice(0,5).map(dayRow):html`<div class="empty">No absences. Well done!</div>`}</div>`};
+
+  const cal=()=>{const y=+month.slice(0,4),m=+month.slice(5),lead=new Date(y,m-1,1).getDay(),len=new Date(y,m,0).getDate(),mt=tally(recs.filter(r=>r[0].startsWith(month)).map(r=>r[2]));return html`
+    <div class="sd-card"><div class="sd-nav"><button class="sec sm" aria-label="Previous month" onClick=${()=>shift(-1)}>‹</button><div><b>${mname(month)}</b><small>${mt.t?mt.v+'% · '+mt.att+'/'+mt.t+' periods':'No attendance marked'}</small></div><button class="sec sm" aria-label="Next month" onClick=${()=>shift(1)}>›</button></div>
+    <div class="sd-cal">${DAYS.map(x=>html`<span key=${x} class="sd-wd">${x}</span>`)}${Array.from({length:lead},(_,i)=>html`<span key=${'b'+i}></span>`)}${Array.from({length:len},(_,i)=>{const dt=month+'-'+pad(i+1),x=days[dt]&&dayOf(dt),k=x?(x.att===x.t?'full':x.att===0?'zero':'part'):hol(dt)||off(dt)?'hol':'';
+      return html`<button key=${dt} class="sd-cell ${k} ${sel===dt?'sel':''}" onClick=${()=>setSel(dt)}><b>${i+1}</b>${x&&html`<span class="sd-dots">${Array.from({length:n},(_,p)=>html`<i key=${p} class=${days[dt][p+1]||'none'}></i>`)}</span>`}</button>`})}</div>
+    <div class="sd-legend"><span><i class="full"></i>Full day</span><span><i class="part"></i>Partly absent</span><span><i class="zero"></i>Not attended</span><span><i class="hol"></i>Holiday</span></div></div>
+    <div class="sd-card">${!sel?html`<div class="empty">Tap a date to see each period</div>`:html`<h3>${wday(sel)}, ${dname(sel)}</h3>${days[sel]?html`<${Periods} day=${days[sel]} n=${n}/>`:html`<div class="empty">${hol(sel)?'Holiday: '+hol(sel).title:off(sel)?'Not a working day':'Attendance not marked'}</div>`}`}</div>`};
+
+  const list=()=>{const shown=dates.filter(dt=>(!mo||dt.startsWith(mo))&&(!only||Object.values(days[dt]).includes('A')));return html`
+    <div class="sd-card"><div class="row" style=${{alignItems:'center',marginBottom:10}}><select aria-label="Month" value=${mo||''} onChange=${e=>{setMo(e.target.value||null);setSel(null)}}><option value="">All months</option>${months.map(m=>html`<option key=${m} value=${m}>${mname(m)}</option>`)}</select>
+    <label class="sd-check"><input type="checkbox" checked=${only} onChange=${e=>setOnly(e.target.checked)}/> Absent days only</label><button class="sm" style=${{marginLeft:'auto'}} disabled=${!dates.length} onClick=${pdf}><${I} n="dl" s=${14}/>PDF</button></div>
+    ${shown.length?shown.map(dayRow):html`<div class="empty">No records to show</div>`}</div>`};
+
+  const monthly=()=>html`<div class="sd-card"><h3>Month-wise attendance</h3>${months.length?months.map(m=>{const x=tally(recs.filter(r=>r[0].startsWith(m)).map(r=>r[2]));return html`<button key=${m} class="sd-month" onClick=${()=>{setMo(m);setSel(null);setTab('cal')}}><div><b>${mname(m)}</b><span class=${x.v<min?'low':'ok'}>${x.v}%</span></div><div class="bar"><i style=${{width:x.v+'%',background:x.v<min?COL.A:'#1d4ed8'}}></i></div><small>Present ${x.P} · Absent ${x.A} · OD ${x.OD} · Medical ${x.ML}</small></button>`}):html`<div class="empty">No records yet</div>`}</div>`;
+
+  const T=[['home','Overview','dash',home],['cal','Calendar','cal',cal],['days','Day-wise','mark',list],['months','Monthly','rep',monthly]];
+  return html`<div class="sd"><div class="sd-hero"><div class="sd-wrap"><div class="sd-bar"><span>${d.college||'College'}</span><div class="row"><button class="sd-ghost" disabled=${busy} onClick=${onRefresh}>↻ Refresh</button><button class="sd-ghost" onClick=${onOut}>Logout</button></div></div>
+  <div class="sd-who"><div class="sd-av">${d.name.slice(0,1).toUpperCase()}</div><div><h1>${d.name}</h1><p>${d.reg_no} · ${d.department||'-'} ${d.branch?'('+d.branch+')':''} · ${yl(d.year)} · Sem ${d.semester}</p></div></div></div></div>
+  <div class="sd-wrap"><div class="sd-tabs">${T.map(([k,t,i])=>html`<button key=${k} class=${tab===k?'on':''} onClick=${()=>setTab(k)}><${I} n=${i} s=${17}/><span>${t}</span></button>`)}</div>
+  ${sems.length>1&&html`<div class="sd-sems">${[...sems,0].map(s=>html`<button key=${s} class="cb ${sem===s?'on':''}" onClick=${()=>{setSem(s);setMo(null);setSel(null)}}>${s?'Semester '+s:'All'}</button>`)}</div>`}
+  ${T.find(x=>x[0]===tab)[3]()}<p class="mut sd-foot">Attendance % = (Present + On Duty) ÷ total periods marked. Minimum required: ${min}%.</p></div></div>`;
+}
+
+function StudentLogins(){
+  const {depts,notify}=useC(),[pk,setPk]=useState(mkPick(false)),[st,setSt]=useState(null),[have,setHave]=useState([]),[b,setB]=useState(false),[made,setMade]=useState([]);
+  const ready=has(pk.d)&&has(pk.y)&&has(pk.s);
+  const load=useCallback(async()=>{setSt(null);if(!ready)return;try{
+    const [s,h]=await Promise.all([pages(()=>sf(sb.from('cam_students').select('id,reg_no,name').order('reg_no'),pk)),sb.rpc('cam_student_login_ids')]);
+    if(h.error)throw h.error;setHave(h.data||[]);setSt(s)}catch(e){notify(e.message,1)}},[pk.d,pk.y,pk.s]);
+  useEffect(()=>{setMade([]);load()},[load]);
+  const pass=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>CAPS[x%CAPS.length]).join('');
+  const give=async list=>{setB(true);const out=list.map(s=>({s,password:pass()}));let done=0;
+    for(;done<out.length;done+=50){const {error}=await sb.rpc('cam_set_student_passwords',{p_items:out.slice(done,done+50).map(x=>({student_id:x.s.id,password:x.password}))});if(error){notify(error.message,1);break}}
+    const ok=out.slice(0,done);
+    if(ok.length){setMade(m=>[...m.filter(r=>!ok.some(x=>x.s.reg_no===r['Reg No'])),...ok.map(x=>({'Reg No':x.s.reg_no,Name:x.s.name,Password:x.password}))]);setHave(h=>[...h,...ok.map(x=>x.s.id)]);notify(ok.length+' password(s) created. Download them now.')}
+    setB(false)};
+  const missing=(st||[]).filter(s=>!have.includes(s.id));
+  const xl=()=>{const w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,XLSX.utils.json_to_sheet(made),'Student logins');XLSX.writeFile(w,'student_logins.xlsx')};
+  return html`<${Head} t="Student Logins" s="Username = Register No. Students can see only their own attendance."/>
+  <div class="card"><${Pick} v=${pk} set=${setPk}/></div>
+  ${made.length>0&&html`<div class="card tw" style=${{background:'#fff7e0'}}><h3>New passwords (shown only once)</h3><button onClick=${xl}><${I} n="dl" s=${16}/>Download Excel</button><table><thead><tr><th>Reg No</th><th>Name</th><th>Password</th></tr></thead><tbody>${made.map(r=>html`<tr key=${r['Reg No']}><td>${r['Reg No']}</td><td>${r.Name}</td><td><b style=${{fontFamily:'monospace'}}>${r.Password}</b></td></tr>`)}</tbody></table></div>`}
+  ${ready&&st&&html`<div class="card tw"><div class="row" style=${{marginBottom:12,alignItems:'center'}}><span class="chip">${st.length} students</span><span class="chip">${st.length-missing.length} have login</span><button style=${{marginLeft:'auto'}} disabled=${b||!missing.length} onClick=${()=>give(missing)}>${b?'Creating…':'Create logins for '+missing.length}</button></div>
+  <table><thead><tr><th>Reg No</th><th>Name</th><th>Login</th><th></th></tr></thead><tbody>${st.map(s=>{const h=have.includes(s.id);return html`<tr key=${s.id}><td>${s.reg_no}</td><td><b>${s.name}</b></td><td><span class="pill ${h?'pP':'pn'}">${h?'Active':'Not created'}</span></td><td><button class="sec sm" disabled=${b} onClick=${()=>(!h||confirm('Reset password for '+s.name+'?'))&&give([s])}>${h?'Reset password':'Create'}</button></td></tr>`})}</tbody></table></div>`}`;
+}
+
+function Login(){
+  const [stu,setStu]=useState(false),[sd,setSd]=useState(null),cred=React.useRef(null);
+  const [u,setU]=useState(''),[p,setP]=useState(''),[b,setB]=useState(false),[e,setE]=useState(''),[cap,setCap]=useState(newCap()),[ci,setCi]=useState('');
+  const fresh=()=>{setCap(newCap());setCi('')};
+  const fetchStu=async()=>{setB(true);setE('');
+    const {data,error}=await sb.rpc('cam_student_dashboard',{p_reg_no:cred.current.u,p_password:cred.current.p});
+    setB(false);
+    const msg=error?(error.code==='PGRST202'?'Student login is not enabled yet. Contact the admin.':error.message):data.error==='locked'?'Too many wrong attempts. Try again after 15 minutes.':data.error?'Invalid register number or password':'';
+    if(msg){setSd(null);setE(msg);fresh();return}setSd(data)};
+  const out=()=>{cred.current=null;setSd(null);setP('');setE('');fresh()};
+  const go=async()=>{if(!u.trim()||!p)return setE('Enter username and password');
+    if(ci.trim().toUpperCase()!==cap){setE('Captcha does not match. Try the new code.');return fresh()}
+    if(stu){cred.current={u:u.trim(),p:p.trim().toUpperCase()};return fetchStu()}
+    setB(true);setE('');
+    const {error}=await sb.auth.signInWithPassword({email:u.trim().toLowerCase()+'@college.local',password:p});
+    setB(false);if(error){setE(error.message==='Invalid login credentials'?'Invalid username or password':error.message);fresh()}};
+  if(sd)return html`<${StudentView} d=${sd} busy=${b} onRefresh=${fetchStu} onOut=${out}/>`;
+  return html`<div class="lg"><div class="lgl"><div class="logo"><${I} n="stu" s=${32}/></div><h1>College Attendance<br/>Management System</h1><p>A secure, real-time platform for period-wise attendance, analytics and official reports.</p>
+  <div class="ft"><div><${I} n="mark"/> Period-wise online attendance (5 periods / day)</div><div><${I} n="rep"/> Daily, monthly and semester reports in Excel & PDF</div><div><${I} n="lock"/> Role-based secure access for Admin, Faculty & Class Rep</div></div></div>
+  <div class="lgr"><h2>Welcome back</h2><p class="mut">Sign in with the account issued by your administrator</p>
+  <div class="row" style=${{marginTop:8}}>${[[false,'Staff'],[true,'Student']].map(([k,t])=>html`<button key=${t} type="button" class="cb ${stu===k?'on':''}" onClick=${()=>{setStu(k);setU('');setP('');setE('');fresh()}}>${t} Login</button>`)}</div>
+  <${Field} l=${stu?'Register Number':'Username'}><input value=${u} onInput=${x=>setU(x.target.value)} autoComplete="username" placeholder=${stu?'Enter register number':'Enter username'}/><//>
+  <${Field} l="Password"><input type="password" value=${p} onInput=${x=>setP(x.target.value)} autoComplete="current-password" placeholder="Enter password"/><//>
+  <${Field} l="Captcha"><input value=${ci} onInput=${x=>setCi(x.target.value)} onKeyDown=${x=>x.key==='Enter'&&go()} placeholder="Type the characters shown" autoComplete="off"/><//>
+  <${Captcha} code=${cap} onRefresh=${fresh}/>
+  <button class="btn" disabled=${b} onClick=${go}>${b?'Signing in…':'Sign In'}</button><p class="err">${e}</p></div></div>`;
+}
+
+function Dash(){
+  const {cfg,me,depts,classes,holidays,setTab}=useC(),[date,setDate]=useState(today()),[d,setD]=useState(null);
+  const load=useCallback(async()=>{try{
+    const days=Array.from({length:7},(_,i)=>addDays(date,i-6));
+    const [rows,tr]=await Promise.all([pages(()=>sb.from('cam_attendance').select('period,status,cam_students(department_id)').eq('date',date).order('id')),
+      Promise.all(days.map(async x=>{const q=()=>sb.from('cam_attendance').select('*',{count:'exact',head:true}).eq('date',x);const [t,a]=await Promise.all([q(),q().in('status',['P','OD'])]);return {l:x.slice(5).replace('-','/'),v:t.count?pct(a.count,t.count):null}}))]);
+    const s=await sb.from('cam_students').select('*',{count:'exact',head:true});setD({n:s.count||0,rows,tr})}catch(e){setD({n:0,rows:[],tr:[],err:e.message})}},[date]);
+  useEffect(()=>{load();const ch=sb.channel('cam-'+Math.random()).on('postgres_changes',{event:'*',schema:'public',table:'cam_attendance'},()=>load()).subscribe();return()=>{sb.removeChannel(ch)}},[load]);
+  if(!d)return html`<div class="load">Loading dashboard…</div>`;
+  const cnt=(r,s)=>r.filter(x=>x.status===s).length,R=d.rows,att=cnt(R,'P')+cnt(R,'OD'),per=cfg.periods||5,hol=holidays.find(h=>h.date===date);
+  const dp=depts.map(x=>{const r=R.filter(y=>y.cam_students?.department_id===x.id);return {x,t:r.length,v:pct(cnt(r,'P')+cnt(r,'OD'),r.length)}});
+  const up=holidays.filter(h=>h.date>=today()).slice(0,3);
+  return html`<${Head} t=${'Welcome, '+me.name} s=${(cfg.college_name||'')+' · Academic year '+(cfg.academic_year||'')}><${Field} l="Date"><input type="date" value=${date} onChange=${e=>{setD(null);setDate(e.target.value)}}/><//><span class="chip">● Live</span><//>
+  ${d.err&&html`<p class="err">${d.err}</p>`}${hol&&html`<div class="card" style=${{background:'#fff7e0',borderColor:'#f3dd9a'}}>🎉 Holiday on this date: <b>${hol.title}</b></div>`}
+  <div class="kg"><${Kpi} n="stu" v=${d.n} l="Total students" c="#1e40af" bg="#e8efff"/><${Kpi} n="mark" v=${cnt(R,'P')} l="Present (periods)" c=${COL.P} bg="#dcfce7"/><${Kpi} n="alert" v=${cnt(R,'A')} l="Absent (periods)" c=${COL.A} bg="#fee2e2"/><${Kpi} n="rep" v=${cnt(R,'OD')} l="On Duty" c=${COL.OD} bg="#e0f2fe"/><${Kpi} n="cal" v=${cnt(R,'ML')} l="Medical Leave" c=${COL.ML} bg="#fef3c7"/></div>
+  <div class="g3"><div class="card"><h3>Last 7 days – attendance %</h3><${Bars} data=${d.tr}/><div class="mut" style=${{fontSize:12}}>Bars in red are below ${cfg.min_percent||75}% · (Present + OD) ÷ total</div></div>
+  <div class="card" style=${{textAlign:'center'}}><h3>Status split – ${date}</h3><${Donut} parts=${ST.map(([k])=>({v:cnt(R,k),c:COL[k]}))} label=${R.length?Math.round(pct(att,R.length))+'%':'–'}/><div class="row" style=${{justifyContent:'center',gap:10,fontSize:12}}>${ST.map(([k,n])=>html`<span key=${k}><b style=${{color:COL[k]}}>●</b> ${n}</span>`)}</div></div></div>
+  <div class="g2"><div class="card tw"><h3>Period-wise status</h3><table><thead><tr><th>Period</th><th>P</th><th>A</th><th>OD</th><th>ML</th><th>%</th></tr></thead><tbody>${Array.from({length:per},(_,i)=>{const r=R.filter(x=>x.period===i+1),t=r.length;return html`<tr key=${i}><td><b>Period ${i+1}</b></td>${t?html`<td>${cnt(r,'P')}</td><td>${cnt(r,'A')}</td><td>${cnt(r,'OD')}</td><td>${cnt(r,'ML')}</td><td>${pct(cnt(r,'P')+cnt(r,'OD'),t)}%</td>`:html`<td colSpan="5"><span class="pill pn">Not marked</span></td>`}</tr>`})}</tbody></table></div>
+  <div class="card"><h3>Department-wise attendance</h3>${dp.length?dp.map(({x,t,v})=>html`<div key=${x.id} style=${{marginBottom:14}}><div class="row" style=${{justifyContent:'space-between',marginBottom:5}}><b>${x.name}</b><span class="mut">${t?v+'%':'No data'}</span></div><div class="bar"><i style=${{width:v+'%',background:v<(cfg.min_percent||75)?COL.A:'#1e40af'}}></i></div></div>`):html`<div class="empty">No departments yet</div>`}
+  ${up.length>0&&html`<h3 style=${{marginTop:16}}>Upcoming holidays</h3>${up.map(h=>html`<div key=${h.id} class="row" style=${{justifyContent:'space-between',padding:'6px 0'}}><span>${h.title}</span><span class="chip">${h.date}</span></div>`)}`}</div></div>`;
+}
+
+function Mark(){
+  const {me,cfg,notify,holidays,clabel}=useC(),cr=me.role==='cr';
+  const [pk,setPk]=useState(cr?{d:me.department_id,y:me.year,s:me.semester}:mkPick(false)),[date,setDate]=useState(today()),[per,setPer]=useState(1),[st,setSt]=useState(null),[mp,setMp]=useState({}),[b,setB]=useState(false),[ld,setLd]=useState(false),[q,setQ]=useState(''),[marked,setMarked]=useState(false);
+  const ready=has(pk.d)&&has(pk.y)&&has(pk.s);
+  const load=useCallback(async()=>{if(!ready){setSt(null);return}setLd(true);
+    const s=await sb.from('cam_students').select('*').eq('department_id',+pk.d).eq('year',+pk.y).eq('semester',+pk.s).order('reg_no');
+    if(s.error){setLd(false);return notify(s.error.message,1)}
+    const ids=s.data.map(x=>x.id),a=ids.length?await sb.from('cam_attendance').select('student_id,status').eq('date',date).eq('period',per).in('student_id',ids):{data:[]};
+    const m={};s.data.forEach(x=>m[x.id]='P');(a.data||[]).forEach(x=>m[x.student_id]=x.status);setMarked((a.data||[]).length>0);setSt(s.data);setMp(m);setLd(false)},[pk.d,pk.y,pk.s,date,per]);
+  useEffect(()=>{load()},[load]);
+  const save=async()=>{
+    if(date>today())return notify('Cannot mark attendance for a future date',1);
+    const dw=new Date(date+'T00:00').getDay(),h=holidays.find(x=>x.date===date);if(h)return notify('Holiday: '+h.title,1);
+    if(!(cfg.working_days||[1,2,3,4,5,6]).includes(dw))return notify(DAYS[dw]+' is not a working day (see Settings)',1);
+    setB(true);const {error}=await sb.from('cam_attendance').upsert(st.map(s=>({date,period:+per,student_id:s.id,status:mp[s.id],semester:+pk.s})),{onConflict:'date,period,student_id'});
+    setB(false);error?notify(error.message,1):(setMarked(true),notify('Attendance saved – Period '+per+', '+date))};
+  const all=k=>{const m={};st.forEach(s=>m[s.id]=k);setMp(m)},sum=k=>st?st.filter(s=>mp[s.id]===k).length:0;
+  const list=(st||[]).filter(s=>!q||(s.name+s.reg_no).toLowerCase().includes(q.toLowerCase()));
+  if(me.role==='faculty'&&!me.department_id)return html`<div class="card empty">No department is assigned to your account. Ask the admin to assign one.</div>`;
+  if(cr&&!ready)return html`<div class="card empty">Your account has no Department / Year / Semester assigned. Ask the admin to update it.</div>`;
+  return html`<${Head} t="Mark Attendance" s="Department → Branch → Year → Semester, then the student list appears"/>
+  <div class="card">${cr?html`<div class="path">${clabel(pk)}</div>`:html`<${Pick} v=${pk} set=${x=>{setPk(x);setQ('')}} only=${me.role==='faculty'?[me.department_id]:null}/>`}
+  <div class="row" style=${{marginTop:16}}><${Field} l="Date"><input type="date" max=${today()} value=${date} onChange=${e=>setDate(e.target.value)}/><//>
+  <${Field} l="Period"><select value=${per} onChange=${e=>setPer(e.target.value)}>${Array.from({length:cfg.periods||5},(_,i)=>html`<option key=${i} value=${i+1}>Period ${i+1}</option>`)}</select><//></div></div>
+  ${!ready&&html`<div class="card empty">Select Department, Year and Semester to see the student list</div>`}${ready&&ld&&html`<div class="load">Loading students…</div>`}
+  ${ready&&!ld&&st&&!st.length&&html`<div class="card empty">No students in this Department / Year / Semester</div>`}
+  ${ready&&!ld&&st&&st.length>0&&html`<div class="card"><div class="row" style=${{marginBottom:14,alignItems:'center'}}><span class="pill ${marked?'pP':'pn'}">${marked?'Already marked':'Not yet marked'}</span><span class="chip">Present ${sum('P')}</span><span class="chip">Absent ${sum('A')}</span><span class="chip">OD ${sum('OD')}</span><span class="chip">Medical ${sum('ML')}</span>
+  <input placeholder="Search student" value=${q} onInput=${e=>setQ(e.target.value)} style=${{marginLeft:'auto'}}/><button class="sec sm" onClick=${()=>all('P')}>All Present</button><button class="sec sm" onClick=${()=>all('A')}>All Absent</button><button disabled=${b} onClick=${save}>Save attendance</button></div>
+  <div class="tw"><table><thead><tr><th>#</th><th>Reg No</th><th>Student name</th><th>Status</th></tr></thead><tbody>${list.map((s,i)=>html`<tr key=${s.id}><td>${i+1}</td><td>${s.reg_no}</td><td><b>${s.name}</b></td><td><${Seg} v=${mp[s.id]} on=${k=>setMp({...mp,[s.id]:k})}/></td></tr>`)}</tbody></table></div></div>`}`;
+}
+
+function Profile({s,onClose}){
+  const {clabel,classes,cfg}=useC(),[r,setR]=useState(null);
+  useEffect(()=>{pages(()=>sb.from('cam_attendance').select('date,period,status').eq('student_id',s.id).order('date',{ascending:false}).order('period')).then(setR).catch(()=>setR([]))},[]);
+  if(!r)return html`<${Modal} title=${s.name} onClose=${onClose}><div class="load">Loading…</div><//>`;
+  const c=k=>r.filter(x=>x.status===k).length,p=pct(c('P')+c('OD'),r.length),by={};r.forEach(x=>{const m=x.date.slice(0,7),o=by[m]||(by[m]={t:0,a:0});o.t++;if(x.status==='P'||x.status==='OD')o.a++});
+  return html`<${Modal} title=${s.name} onClose=${onClose} w=${1}><p class="mut" style=${{marginTop:-8}}>${s.reg_no} · ${clabel(s)}</p>
+  <div class="kg"><${Kpi} n="rep" v=${r.length} l="Total periods" c="#1e40af" bg="#e8efff"/><${Kpi} n="mark" v=${c('P')} l="Present" c=${COL.P} bg="#dcfce7"/><${Kpi} n="alert" v=${c('A')} l="Absent" c=${COL.A} bg="#fee2e2"/><${Kpi} n="cal" v=${p+'%'} l="Attendance" c=${p<(cfg.min_percent||75)&&r.length?COL.A:COL.P} bg="#f1f5fb"/></div>
+  <div class="g2"><div class="tw"><h3 style=${{marginBottom:8}}>Month-wise</h3><table><tbody>${Object.entries(by).sort().reverse().map(([m,o])=>html`<tr key=${m}><td>${m}</td><td>${o.a}/${o.t}</td><td class=${pct(o.a,o.t)<(cfg.min_percent||75)?'low':'ok'}>${pct(o.a,o.t)}%</td></tr>`)}</tbody></table>${!r.length&&html`<div class="empty">No records yet</div>`}</div>
+  <div class="tw" style=${{maxHeight:300,overflow:'auto'}}><h3 style=${{marginBottom:8}}>Recent records</h3><table><tbody>${r.slice(0,40).map((x,i)=>html`<tr key=${i}><td>${x.date}</td><td>P${x.period}</td><td><${Pill} s=${x.status}/></td></tr>`)}</tbody></table></div></div><//>`;
+}
+
+function Students(){
+  const {depts,notify}=useC(),[pk,setPk]=useState(mkPick(true)),[q,setQ]=useState(''),[rows,setRows]=useState(null),[f,setF]=useState(null),[fp,setFp]=useState(mkPick(false)),[b,setB]=useState(false),[imp,setImp]=useState(false),[ip,setIp]=useState(mkPick(false)),[pf,setPf]=useState(null);
+  const key=[pk.d,pk.y,pk.s].join('|'),dn=id=>depts.find(x=>x.id===id),nz=x=>has(x)?x:null,full=v=>has(v.d)&&has(v.y)&&has(v.s);
+  const load=useCallback(async()=>{setRows(null);try{setRows(await pages(()=>sf(sb.from('cam_students').select('*').order('reg_no'),pk)))}catch(e){notify(e.message,1);setRows([])}},[key]);
+  useEffect(()=>{load()},[load]);
+  const openF=s=>{setFp(s.id?{d:s.department_id,y:s.year,s:s.semester}:{d:nz(pk.d),y:nz(pk.y),s:nz(pk.s)});setF(s)};
+  const save=async()=>{if(!f.reg_no?.trim()||!f.name?.trim())return notify('Reg No and Name are required',1);if(!full(fp))return notify('Select Department, Year and Semester',1);setB(true);
+    const rec={reg_no:f.reg_no.trim(),name:f.name.trim(),department_id:+fp.d,year:+fp.y,semester:+fp.s},{error}=f.id?await sb.from('cam_students').update(rec).eq('id',f.id):await sb.from('cam_students').insert(rec);
+    setB(false);if(error)return notify(error.code==='23505'?'Register number already exists':error.message,1);setF(null);notify('Student saved');load()};
+  const del=async s=>{if(!confirm('Delete '+s.name+' and all their attendance records?'))return;const {error}=await sb.from('cam_students').delete().eq('id',s.id);error?notify(error.message,1):(notify('Student deleted'),load())};
+  const upl=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;if(!full(ip))return notify('Select Department, Year and Semester first',1);
+    try{const wb=XLSX.read(await file.arrayBuffer()),js=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+    const recs=js.map(r=>({reg_no:String(r.reg_no||r['Reg No']||'').trim(),name:String(r.name||r.Name||'').trim(),department_id:+ip.d,year:+ip.y,semester:+ip.s})).filter(r=>r.reg_no&&r.name);
+    if(!recs.length)return notify('No valid rows. Columns needed: reg_no, name',1);
+    const {error}=await sb.from('cam_students').upsert(recs,{onConflict:'reg_no'});error?notify(error.message,1):(notify(recs.length+' students imported'),setImp(false),load())}catch(x){notify('Invalid file: '+x.message,1)}};
+  const tpl=()=>{const w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,XLSX.utils.json_to_sheet([{reg_no:'21BCA001',name:'Student Name'}]),'Students');XLSX.writeFile(w,'students_template.xlsx')};
+  const list=(rows||[]).filter(s=>!q||(s.name+s.reg_no).toLowerCase().includes(q.toLowerCase()));
+  return html`<${Head} t="Student Management" s=${(rows?list.length:'…')+' students in current selection'}><button class="sec" onClick=${()=>setImp(true)}><${I} n="up" s=${16}/>Import Excel</button><button onClick=${()=>openF({reg_no:'',name:''})}><${I} n="plus" s=${16}/>Add student</button><//>
+  <div class="card"><${Pick} v=${pk} set=${setPk} all=${true}/><div class="row" style=${{marginTop:14}}><${Field} l="Search"><input placeholder="Name or Reg No" value=${q} onInput=${e=>setQ(e.target.value)}/><//></div></div>
+  <div class="card tw">${!rows?html`<div class="load">Loading…</div>`:html`<table><thead><tr><th>Reg No</th><th>Name</th><th>Department</th><th>Branch</th><th>Year</th><th>Sem</th><th></th></tr></thead><tbody>${list.map(s=>html`<tr key=${s.id}><td>${s.reg_no}</td><td><b>${s.name}</b></td><td>${dn(s.department_id)?.name||'-'}</td><td>${dn(s.department_id)?.branch||'-'}</td><td>${yl(s.year)}</td><td>${s.semester}</td><td><button class="sec sm" onClick=${()=>setPf(s)}><${I} n="eye" s=${14}/>Profile</button> <button class="sec sm" onClick=${()=>openF(s)}><${I} n="edit" s=${14}/></button> <button class="red sm" onClick=${()=>del(s)}><${I} n="trash" s=${14}/></button></td></tr>`)}</tbody></table>${!list.length&&html`<div class="empty">No students found</div>`}`}</div>
+  ${pf&&html`<${Profile} s=${pf} onClose=${()=>setPf(null)}/>`}
+  ${imp&&html`<${Modal} title="Import students from Excel" onClose=${()=>setImp(false)} w=${1}><${Pick} v=${ip} set=${setIp}/><div class="row" style=${{marginTop:16}}><label class="f"><span>File (columns: reg_no, name)</span><input type="file" accept=".xlsx,.xls,.csv" onChange=${upl}/></label><button class="sec" onClick=${tpl}><${I} n="dl" s=${16}/>Template</button></div><//>`}
+  ${f&&html`<${Modal} title=${f.id?'Edit student':'Add student'} onClose=${()=>setF(null)} w=${1}><div class="row"><${Field} l="Register No"><input value=${f.reg_no} onInput=${e=>setF({...f,reg_no:e.target.value})}/><//><${Field} l="Name"><input value=${f.name} onInput=${e=>setF({...f,name:e.target.value})}/><//></div><div style=${{height:14}}></div><${Pick} v=${fp} set=${setFp}/>
+  <div class="row" style=${{marginTop:16}}><button disabled=${b} onClick=${save}>Save</button><button class="sec" onClick=${()=>setF(null)}>Cancel</button></div><//>`}`;
+}
+
+function Depts(){
+  const {depts,reload,notify}=useC(),[d,setD]=useState({name:'',branch:''}),[cnt,setCnt]=useState({});
+  useEffect(()=>{pages(()=>sb.from('cam_students').select('department_id,year').order('id')).then(r=>{const m={};r.forEach(x=>{const o=m[x.department_id]||(m[x.department_id]={1:0,2:0,3:0,4:0});o[x.year]++});setCnt(m)}).catch(()=>{})},[depts]);
+  const run=async(p,ok)=>{const {error}=await p;if(error)return notify(error.code==='23505'?'Already exists':error.message,1);notify(ok);reload()};
+  const add=async()=>{if(!d.name.trim()||!d.branch.trim())return notify('Department and Branch are required',1);await run(sb.from('cam_departments').insert({name:d.name.trim(),code:d.name.trim(),branch:d.branch.trim()}),'Department added');setD({name:'',branch:''})};
+  const edit=x=>{const n=prompt('Department',x.name);if(!n||!n.trim())return;const b=prompt('Branch',x.branch);if(b===null)return;run(sb.from('cam_departments').update({name:n.trim(),code:n.trim(),branch:b.trim()}).eq('id',x.id),'Updated')};
+  const del=x=>confirm('Delete '+x.name+'? This also deletes ALL its students and their attendance records!')&&confirm('Are you absolutely sure? This cannot be undone.')&&run(sb.from('cam_departments').delete().eq('id',x.id),'Department deleted');
+  return html`<${Head} t="Departments & Branches" s="Department → Branch → Year (I, II, III) → Semester (1–8)"/>
+  <div class="card"><h3>Add department</h3><div class="row"><${Field} l="Department"><input value=${d.name} onInput=${e=>setD({...d,name:e.target.value})} placeholder="e.g. BCA"/><//><${Field} l="Branch"><input value=${d.branch} onInput=${e=>setD({...d,branch:e.target.value})} placeholder="e.g. Computer Application"/><//><button onClick=${add}><${I} n="plus" s=${16}/>Add</button></div></div>
+  <div class="card tw"><table><thead><tr><th>Department</th><th>Branch</th><th>I Year</th><th>II Year</th><th>III Year</th><th>Total</th><th></th></tr></thead><tbody>${depts.map(x=>{const o=cnt[x.id]||{1:0,2:0,3:0,4:0};return html`<tr key=${x.id}><td><b>${x.name}</b></td><td>${x.branch||'-'}</td><td>${o[1]}</td><td>${o[2]}</td><td>${o[3]}</td><td><b>${o[1]+o[2]+o[3]+o[4]}</b></td><td><button class="sec sm" onClick=${()=>edit(x)}><${I} n="edit" s=${14}/>Edit</button> <button class="red sm" onClick=${()=>del(x)}><${I} n="trash" s=${14}/></button></td></tr>`})}</tbody></table>${!depts.length&&html`<div class="empty">No departments yet</div>`}</div>`;
+}
+
+function Users(){
+  const {depts,clabel,notify,me}=useC(),[rows,setRows]=useState(null),[u,setU]=useState({name:'',username:'',password:'',role:'faculty',department_id:''}),[pk,setPk]=useState(mkPick(false)),[b,setB]=useState(false);
+  const load=useCallback(async()=>{const {data,error}=await sb.from('cam_profiles').select('*').order('role').order('name');error&&notify(error.message,1);setRows(data||[])},[]);
+  useEffect(()=>{load()},[load]);
+  const dn=id=>depts.find(x=>x.id===id)?.name||'-';
+  const add=async()=>{if(!u.name.trim()||!u.username.trim()||!u.password)return notify('Name, username and password are required',1);
+    if(!/^[a-z0-9._-]+$/i.test(u.username.trim()))return notify('Username: letters, numbers, . _ - only',1);
+    if(u.role==='faculty'&&!u.department_id)return notify('Faculty needs a department',1);
+    if(u.role==='cr'&&!(has(pk.d)&&has(pk.y)&&has(pk.s)))return notify('Class Representative needs Department, Year and Semester',1);
+    setB(true);const cr=u.role==='cr';
+    const {error}=await sb.rpc('cam_create_user',{p_name:u.name.trim(),p_username:u.username,p_password:u.password,p_role:u.role,p_dept:cr?+pk.d:(+u.department_id||null),p_year:cr?+pk.y:null,p_sem:cr?+pk.s:null});
+    setB(false);if(error)return notify(/duplicate|already/.test(error.message)?'Username already exists':error.message,1);
+    notify('User created');setU({...u,name:'',username:'',password:''});load()};
+  const del=async x=>{if(!confirm('Delete user '+x.username+'?'))return;const {error}=await sb.rpc('cam_delete_user',{p_id:x.id});error?notify(error.message,1):(notify('User deleted'),load())};
+  const rst=async x=>{const p=prompt('New password for '+x.username+' (min 6 characters)');if(!p)return;const {error}=await sb.rpc('cam_reset_password',{p_id:x.id,p_password:p});error?notify(error.message,1):notify('Password updated')};
+  const rc={admin:'pOD',faculty:'pP',cr:'pML'};
+  return html`<${Head} t="User Management" s="Create accounts, assign roles and departments"/>
+  <div class="card"><h3>Create user</h3><div class="row"><${Field} l="Full name"><input value=${u.name} onInput=${e=>setU({...u,name:e.target.value})}/><//><${Field} l="Username"><input value=${u.username} onInput=${e=>setU({...u,username:e.target.value})}/><//><${Field} l="Password"><input value=${u.password} onInput=${e=>setU({...u,password:e.target.value})}/><//>
+  <${Field} l="Role"><select value=${u.role} onChange=${e=>setU({...u,role:e.target.value})}><option value="admin">Admin</option><option value="faculty">Faculty</option><option value="cr">Class Representative</option></select><//>
+  ${u.role==='faculty'&&html`<${Field} l="Department"><select value=${u.department_id} onChange=${e=>setU({...u,department_id:e.target.value})}><option value="">Select</option>${depts.map(x=>html`<option key=${x.id} value=${x.id}>${x.name} (${x.branch})</option>`)}</select><//>`}</div>
+  ${u.role==='cr'&&html`<div style=${{marginTop:16}}><${Pick} v=${pk} set=${setPk}/></div>`}
+  <div style=${{marginTop:16}}><button disabled=${b} onClick=${add}><${I} n="plus" s=${16}/>Create user</button></div><p class="mut" style=${{marginBottom:0}}>Admin: full access · Faculty: marks attendance for their department · Class Rep: marks attendance for their own Department / Year / Semester.</p></div>
+  <div class="card tw">${!rows?html`<div class="load">Loading…</div>`:html`<table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Department</th><th>Class</th><th></th></tr></thead><tbody>${rows.map(x=>html`<tr key=${x.id}><td><b>${x.name}</b></td><td>${x.username}</td><td><span class="pill ${rc[x.role]}">${x.role==='cr'?'Class Rep':x.role}</span></td><td>${dn(x.department_id)}</td><td>${x.role==='cr'&&x.year?yl(x.year)+' · Sem '+x.semester:'-'}</td><td><button class="sec sm" onClick=${()=>rst(x)}><${I} n="lock" s=${14}/>Reset</button> ${x.id!==me.id&&html`<button class="red sm" onClick=${()=>del(x)}><${I} n="trash" s=${14}/></button>`}</td></tr>`)}</tbody></table>`}</div>`;
+}
+
+function Register(){
+  const {notify,holidays,cfg,clabel}=useC(),[pk,setPk]=useState(mkPick(false)),[mo,setMo]=useState(today().slice(0,7)),[g,setG]=useState(null),[b,setB]=useState(false);
+  const run=async()=>{if(!(has(pk.d)&&has(pk.y)&&has(pk.s)))return notify('Select Department, Year and Semester',1);setB(true);try{
+    const [y,m]=mo.split('-'),nd=new Date(+y,+m,0).getDate(),st=await pages(()=>sf(sb.from('cam_students').select('id,reg_no,name').order('reg_no'),pk)),ids=st.map(x=>x.id),
+    at=ids.length?await pages(()=>sb.from('cam_attendance').select('student_id,date,status').in('student_id',ids).gte('date',mo+'-01').lte('date',mo+'-'+pad(nd)).order('id')):[],mp={};
+    at.forEach(r=>{const k=r.student_id+'|'+(+r.date.slice(8));const o=mp[k]||(mp[k]={t:0,a:0});o.t++;if(r.status==='P'||r.status==='OD')o.a++});setG({st,nd,mp,mo,lab:clabel({department_id:+pk.d,year:+pk.y,semester:+pk.s})})}catch(e){notify(e.message,1)}setB(false)};
+  const cell=(s,d)=>{const o=g.mp[s.id+'|'+d];if(!o)return '';return o.a===o.t?'P':o.a===0?'A':o.a+'/'+o.t};
+  return html`<${Head} t="Attendance Register" s="Monthly day-wise register (P = all periods attended, A = absent all day, x/y = partial)"><button class="sec noprint" onClick=${()=>window.print()} disabled=${!g}><${I} n="print" s=${16}/>Print</button><//>
+  <div class="card noprint"><${Pick} v=${pk} set=${setPk}/><div class="row" style=${{marginTop:16}}><${Field} l="Month"><input type="month" value=${mo} onChange=${e=>setMo(e.target.value)}/><//><button disabled=${b} onClick=${run}>${b?'Loading…':'Show register'}</button></div></div>
+  ${g&&html`<div class="card tw"><h3>${cfg.college_name} — ${g.lab} — ${g.mo}</h3><table class="reg"><thead><tr><th>Reg No</th><th>Name</th>${Array.from({length:g.nd},(_,i)=>html`<th key=${i}>${i+1}</th>`)}</tr></thead><tbody>${g.st.map(s=>html`<tr key=${s.id}><td>${s.reg_no}</td><td>${s.name}</td>${Array.from({length:g.nd},(_,i)=>{const c=cell(s,i+1),ds=g.mo+'-'+pad(i+1),h=holidays.some(x=>x.date===ds)||!(cfg.working_days||[1,2,3,4,5,6]).includes(new Date(ds+'T00:00').getDay());return html`<td key=${i} class=${h?'hol':''} style=${{color:c==='P'?COL.P:c==='A'?COL.A:COL.ML,fontWeight:700}}>${c}</td>`})}</tr>`)}</tbody></table>${!g.st.length&&html`<div class="empty">No students in this selection</div>`}<p class="mut" style=${{fontSize:12}}>Shaded columns = holidays / non-working days</p></div>`}`;
+}
+
+function Reports(){
+  const {cfg,depts,notify}=useC(),min=cfg.min_percent||75,[mode,setMode]=useState('daily'),[date,setDate]=useState(today()),[mo,setMo]=useState(today().slice(0,7)),[from,setFrom]=useState(today().slice(0,8)+'01'),[to,setTo]=useState(today()),
+  [pk,setPk]=useState(mkPick(true)),[low,setLow]=useState(false),[rp,setRp]=useState(null),[b,setB]=useState(false);
+  const range=()=>{if(mode==='daily')return [date,date];if(mode==='monthly'){const [y,m]=mo.split('-');return [mo+'-01',mo+'-'+pad(new Date(+y,+m,0).getDate())]}return [from,to]};
+  const run=async()=>{const [a,z]=range();if(!a||!z||a>z)return notify('Select a valid date range',1);setB(true);
+    try{const useSem=has(pk.s),stQ={d:pk.d,y:useSem?'':pk.y,s:''};
+      const [st,at]=await Promise.all([pages(()=>sf(sb.from('cam_students').select('id,reg_no,name,department_id,year,semester').order('reg_no'),stQ)),
+        pages(()=>{let x=sb.from('cam_attendance').select('student_id,status,cam_students!inner(department_id,year)').gte('date',a).lte('date',z).order('id');if(has(pk.d))x=x.eq('cam_students.department_id',+pk.d);if(has(pk.y)&&!useSem)x=x.eq('cam_students.year',+pk.y);return useSem?x.eq('semester',+pk.s):x})]);
+      const g={};at.forEach(r=>{const x=g[r.student_id]||(g[r.student_id]={P:0,A:0,OD:0,ML:0});x[r.status]++});
+      let r=st.map(s=>{const x=g[s.id]||{P:0,A:0,OD:0,ML:0},t=x.P+x.A+x.OD+x.ML,d=depts.find(q=>q.id===s.department_id);return {sem:s.semester,'Reg No':s.reg_no,Name:s.name,Department:d?.name||'-',Branch:d?.branch||'-',Year:yl(s.year),Semester:s.semester,Present:x.P,Absent:x.A,OD:x.OD,'Medical Leave':x.ML,'Total Periods':t,'Attendance %':t?+((x.P+x.OD)*100/t).toFixed(1):0}});
+      if(useSem)r=r.filter(x=>x['Total Periods']>0||x.sem===+pk.s);
+      setRp({a,z,sem:useSem?pk.s:'',rows:r.map(({sem,...o})=>o)})}catch(e){notify(e.message,1)}setB(false)};
+  const rows=rp?rp.rows.filter(r=>!low||(r['Total Periods']>0&&r['Attendance %']<min)):[],tot=rp?rp.rows.filter(r=>r['Total Periods']>0):[],avg=tot.length?(tot.reduce((a,r)=>a+r['Attendance %'],0)/tot.length).toFixed(1):0;
+  const xl=()=>{const w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,XLSX.utils.json_to_sheet(rows),'Attendance');XLSX.writeFile(w,`attendance_${rp.a}_to_${rp.z}.xlsx`)};
+  const pdf=()=>{const d=new jspdf.jsPDF({orientation:'landscape'}),h=Object.keys(rows[0]||{});d.setFontSize(15);d.text(cfg.college_name||'College',14,14);d.setFontSize(10);d.text(`Attendance Report: ${rp.a} to ${rp.z}${rp.sem?'  |  Semester '+rp.sem:''}  |  Academic year ${cfg.academic_year||''}  |  % = (Present + OD) / Total periods  |  Minimum ${min}%`,14,21);
+    d.autoTable({head:[h],body:rows.map(r=>h.map(k=>r[k])),startY:26,styles:{fontSize:7},headStyles:{fillColor:[11,42,85]}});d.save(`attendance_${rp.a}_to_${rp.z}.pdf`)};
+  return html`<${Head} t="Attendance Reports" s="Daily, monthly and semester-wise reports with shortage list"/>
+  <div class="card"><${Pick} v=${pk} set=${setPk} all=${true}/><div class="row" style=${{marginTop:16}}><${Field} l="Report type"><select value=${mode} onChange=${e=>setMode(e.target.value)}><option value="daily">Daily</option><option value="monthly">Monthly</option><option value="custom">Custom date range</option></select><//>
+  ${mode==='daily'&&html`<${Field} l="Date"><input type="date" value=${date} onChange=${e=>setDate(e.target.value)}/><//>`}${mode==='monthly'&&html`<${Field} l="Month"><input type="month" value=${mo} onChange=${e=>setMo(e.target.value)}/><//>`}
+  ${mode==='custom'&&html`<${Field} l="From"><input type="date" value=${from} onChange=${e=>setFrom(e.target.value)}/><//><${Field} l="To"><input type="date" value=${to} onChange=${e=>setTo(e.target.value)}/><//>`}
+  <label style=${{display:'flex',gap:6,alignItems:'center',paddingBottom:10}}><input type="checkbox" checked=${low} onChange=${e=>setLow(e.target.checked)}/> Below ${min}% only</label>
+  <button disabled=${b} onClick=${run}>${b?'Calculating…':'Generate report'}</button></div></div>
+  ${rp&&html`<div class="kg"><${Kpi} n="stu" v=${rp.rows.length} l="Students" c="#1e40af" bg="#e8efff"/><${Kpi} n="rep" v=${avg+'%'} l="Average attendance" c=${COL.P} bg="#dcfce7"/><${Kpi} n="alert" v=${tot.filter(r=>r['Attendance %']<min).length} l=${'Below '+min+'%'} c=${COL.A} bg="#fee2e2"/></div>
+  <div class="card tw"><div class="row" style=${{marginBottom:12,alignItems:'center'}}><b>${rp.a} → ${rp.z}${rp.sem?' · Semester '+rp.sem:''}</b><span class="mut">% = (Present + OD) ÷ total periods</span><button class="sec sm" style=${{marginLeft:'auto'}} onClick=${xl} disabled=${!rows.length}><${I} n="dl" s=${14}/>Excel</button><button class="sec sm" onClick=${pdf} disabled=${!rows.length}><${I} n="dl" s=${14}/>PDF</button><button class="sec sm" onClick=${()=>window.print()}><${I} n="print" s=${14}/>Print</button></div>
+  <table><thead><tr>${Object.keys(rp.rows[0]||{}).map(k=>html`<th key=${k}>${k}</th>`)}</tr></thead><tbody>${rows.map(r=>html`<tr key=${r['Reg No']}>${Object.entries(r).map(([k,v])=>html`<td key=${k} class=${k==='Attendance %'?(v<min&&r['Total Periods']?'low':'ok'):''}>${k==='Attendance %'?v+'%':v}</td>`)}</tr>`)}</tbody></table>${!rows.length&&html`<div class="empty">No records to show</div>`}</div>`}`;
+}
+
+function Settings(){
+  const {cfg,reload,notify,holidays}=useC(),[s,setS]=useState({college_name:cfg.college_name||'',address:cfg.address||'',academic_year:cfg.academic_year||'',periods:cfg.periods||5,min_percent:cfg.min_percent||75,working_days:cfg.working_days||[1,2,3,4,5,6]}),[b,setB]=useState(false),[h,setH]=useState({date:today(),title:''});
+  const tg=i=>setS({...s,working_days:s.working_days.includes(i)?s.working_days.filter(x=>x!==i):[...s.working_days,i].sort()});
+  const save=async()=>{if(!s.college_name.trim())return notify('College name is required',1);if(!s.working_days.length)return notify('Select at least one working day',1);if(+s.min_percent<1||+s.min_percent>100)return notify('Minimum % must be 1–100',1);setB(true);
+    const {error}=await sb.from('cam_settings').upsert({id:1,...s,periods:+s.periods,min_percent:+s.min_percent});setB(false);error?notify(error.message,1):(notify('Settings saved'),reload())};
+  const addH=async()=>{if(!h.title.trim()||!h.date)return notify('Date and title are required',1);const {error}=await sb.from('cam_holidays').insert({date:h.date,title:h.title.trim()});error?notify(error.code==='23505'?'A holiday already exists on that date':error.message,1):(notify('Holiday added'),setH({...h,title:''}),reload())};
+  const delH=async x=>{const {error}=await sb.from('cam_holidays').delete().eq('id',x.id);error?notify(error.message,1):(notify('Holiday removed'),reload())};
+  return html`<${Head} t="College Settings" s="College details, academic year, working days and holidays"/>
+  <div class="g2"><div class="card"><h3>College details</h3><${Field} l="College name"><input value=${s.college_name} onInput=${e=>setS({...s,college_name:e.target.value})}/><//><div style=${{height:10}}></div><${Field} l="Address"><input value=${s.address} onInput=${e=>setS({...s,address:e.target.value})}/><//>
+  <div class="row" style=${{margin:'10px 0'}}><${Field} l="Academic year"><input value=${s.academic_year} onInput=${e=>setS({...s,academic_year:e.target.value})}/><//><${Field} l="Periods / day"><select value=${s.periods} onChange=${e=>setS({...s,periods:e.target.value})}>${[1,2,3,4,5].map(x=>html`<option key=${x}>${x}</option>`)}</select><//><${Field} l="Minimum attendance %"><input type="number" value=${s.min_percent} onInput=${e=>setS({...s,min_percent:e.target.value})}/><//></div>
+  <${Field} l="Working days"><div class="row">${DAYS.map((d,i)=>html`<label key=${i}><input type="checkbox" checked=${s.working_days.includes(i)} onChange=${()=>tg(i)}/> ${d}</label>`)}</div><//><div style=${{height:14}}></div><button disabled=${b} onClick=${save}>Save settings</button></div>
+  <div class="card"><h3><${I} n="sun"/> Holidays</h3><div class="row" style=${{marginBottom:12}}><${Field} l="Date"><input type="date" value=${h.date} onChange=${e=>setH({...h,date:e.target.value})}/><//><${Field} l="Title"><input value=${h.title} onInput=${e=>setH({...h,title:e.target.value})} placeholder="e.g. Pongal"/><//><button onClick=${addH}><${I} n="plus" s=${16}/>Add</button></div>
+  <div class="tw" style=${{maxHeight:320,overflow:'auto'}}><table><tbody>${holidays.map(x=>html`<tr key=${x.id}><td>${x.date}</td><td>${x.title}</td><td><button class="red sm" onClick=${()=>delH(x)}><${I} n="trash" s=${14}/></button></td></tr>`)}</tbody></table>${!holidays.length&&html`<div class="empty">No holidays added</div>`}</div></div></div>`;
+}
+
+function Account({onClose}){
+  const {notify,me}=useC(),[p,setP]=useState(''),[q,setQ]=useState('');
+  const go=async()=>{if(p.length<6)return notify('Password must be at least 6 characters',1);if(p!==q)return notify('Passwords do not match',1);const {error}=await sb.auth.updateUser({password:p});error?notify(error.message,1):(notify('Password changed'),onClose())};
+  return html`<${Modal} title="My account" onClose=${onClose}><p class="mut" style=${{marginTop:-6}}>${me.name} · ${me.username}</p><${Field} l="New password"><input type="password" value=${p} onInput=${e=>setP(e.target.value)}/><//><${Field} l="Confirm password"><input type="password" value=${q} onInput=${e=>setQ(e.target.value)}/><//><button onClick=${go}>Change password</button><//>`;
+}
+
+const PAGES={dash:['Dashboard',Dash,'dash'],mark:['Mark Attendance',Mark,'mark'],reg:['Attendance Register',Register,'cal'],rep:['Reports',Reports,'rep'],stu:['Students',Students,'stu'],dept:['Departments & Branches',Depts,'dept'],users:['Users',Users,'users'],set:['College Settings',Settings,'set'],slog:['Student Logins',StudentLogins,'lock']};
+const GROUPS=[['MAIN',['dash','mark']],['REPORTS',['reg','rep']],['MANAGEMENT',['stu','slog','dept','users','set']]];
+function App(){
+  const [sess,setSess]=useState(undefined),[me,setMe]=useState(null),[cfg,setCfg]=useState({}),[depts,setD]=useState([]),[hols,setH]=useState([]),[tab,setTab]=useState('dash'),[t,setT]=useState(null),[open,setOpen]=useState(false),[miss,setMiss]=useState(false),[acc,setAcc]=useState(false);
+  const notify=(m,e)=>{setT({m,e});setTimeout(()=>setT(null),3800)};
+  useEffect(()=>{sb.auth.getSession().then(({data})=>setSess(data.session));const {data}=sb.auth.onAuthStateChange((_,s)=>setSess(s));return()=>data.subscription.unsubscribe()},[]);
+  const uid=sess?.user?.id;
+  const reload=useCallback(async()=>{if(!uid)return;const [p,s,d,h]=await Promise.all([sb.from('cam_profiles').select('*').eq('id',uid).maybeSingle(),sb.from('cam_settings').select('*').eq('id',1).maybeSingle(),sb.from('cam_departments').select('*').order('name'),sb.from('cam_holidays').select('*').order('date')]);
+    setMe(p.data);setMiss(!p.data);setCfg(s.data||{});setD(d.data||[]);setH(h.data||[])},[uid]);
+  useEffect(()=>{if(uid)reload();else setMe(null)},[uid]);
+  if(sess===undefined)return html`<div class="load">Loading…</div>`;
+  if(!sess)return html`<${Login}/>`;
+  if(miss)return html`<div class="load">No profile found for this account. <button onClick=${()=>sb.auth.signOut()}>Sign out</button></div>`;
+  if(!me)return html`<div class="load">Loading your workspace…</div>`;
+  const clabel=c=>{if(!c)return '-';const d=depts.find(x=>x.id===c.department_id);return `${d?d.name:'?'} · ${yl(c.year)} · Sem ${c.semester}`};
+  const adm=me.role==='admin',ok=k=>adm||['dash','mark','reg','rep'].includes(k),cur=ok(tab)?tab:'dash',Page=PAGES[cur][1];
+  return html`<${Ctx.Provider} value=${{me,cfg,depts,clabel,notify,reload,holidays:hols,setTab}}>
+  <div class="hdr"><div class="hb"><button class="menu" onClick=${()=>setOpen(!open)}><${I} n="menu" s=${22}/></button><div class="logo"><${I} n="stu" s=${20}/></div><div><b>${cfg.college_name||'College'}</b><small>Attendance Management System</small></div></div>
+  <div class="ua"><div><b>${me.name}</b><small>${me.role==='cr'?'Class Representative':me.role==='admin'?'Administrator':'Faculty'}</small></div><div class="av" onClick=${()=>setAcc(true)} style=${{cursor:'pointer'}} title="My account">${me.name.slice(0,1).toUpperCase()}</div></div></div>
+  <div class="shell"><nav class=${open?'open':''}>${GROUPS.map(([g,ks])=>{const v=ks.filter(ok);return v.length?html`<div key=${g}><div class="ns">${g}</div>${v.map(k=>html`<a key=${k} class=${k===cur?'on':''} onClick=${()=>{setTab(k);setOpen(false)}}><${I} n=${PAGES[k][2]}/>${PAGES[k][0]}</a>`)}</div>`:null})}
+  <div class="ns">ACCOUNT</div><a onClick=${()=>{setAcc(true);setOpen(false)}}><${I} n="lock"/>Change password</a><a onClick=${()=>sb.auth.signOut()}><${I} n="out"/>Logout</a></nav>
+  <div class="col"><main><${Page} key=${cur}/></main></div></div>${acc&&html`<${Account} onClose=${()=>setAcc(false)}/>`}
+  ${t&&html`<div class="toast ${t.e?'e':''}">${t.m}</div>`}<//>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script></body></html>
